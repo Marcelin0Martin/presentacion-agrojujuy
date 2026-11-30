@@ -47,18 +47,19 @@
     .viewport {
       width: 100vw;
       height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
       overflow: hidden;
     }
 
     .deck-stage {
       width: 1600px;
       height: 900px;
-      position: relative;
+      position: absolute;
+      top: 50%;
+      left: 50%;
       transform-origin: center center;
       overflow: hidden;
+      box-sizing: border-box;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
     }
 
@@ -68,12 +69,16 @@
       inset: 0;
       width: 1600px;
       height: 900px;
-      padding: 72px 88px 68px 88px;
+      max-width: 1600px;
+      max-height: 900px;
+      padding: 68px 80px 64px 80px;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background-color: var(--bg-light);
       color: var(--text-main);
+      overflow: hidden;
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px);
@@ -98,7 +103,7 @@
     .block-tag {
       position: absolute;
       top: 26px;
-      left: 88px;
+      left: 80px;
       font-size: 13.5px;
       font-weight: 500;
       letter-spacing: 0.02em;
@@ -114,7 +119,7 @@
     .theme-footer {
       position: absolute;
       bottom: 24px;
-      left: 88px;
+      left: 80px;
       right: 260px;
       font-size: 12.5px;
       font-weight: 400;
@@ -164,6 +169,11 @@
     /* Cuerpo principal de diapositiva */
     .slide-body {
       flex: 1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 0;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -172,22 +182,31 @@
     /* Grids y Tarjetas Keynote */
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       align-items: stretch;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       align-items: stretch;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       align-items: stretch;
     }
 
@@ -195,7 +214,13 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border-soft);
       border-radius: 22px;
-      padding: 28px 30px;
+      padding: 26px 28px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-break: break-word;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
@@ -237,12 +262,23 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .k-list li {
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .k-list li > span:last-child {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .icon-badge {
@@ -336,7 +372,7 @@
     .deck-controls {
       position: absolute;
       bottom: 18px;
-      right: 88px;
+      right: 80px;
       z-index: 20;
       display: flex;
       align-items: center;
@@ -420,7 +456,7 @@
             </p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 12px;">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; max-width: 100%; box-sizing: border-box; margin-top: 12px;">
             <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 22px 24px;">
               <div style="font-size: 13px; font-weight: 800; color: #FDBA74; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Ingeniería Industrial</div>
               <div style="font-size: 19px; font-weight: 600; color: #FFFFFF;">Selene Andrade &bull; Ulises Cayón &bull; Raúl Morales</div>
@@ -764,11 +800,11 @@
             <div class="k-card k-card-green">
               <div>
                 <span class="pill pill-green" style="margin-bottom: 14px;">Viabilidad Operativa</span>
-                <div style="display: flex; align-items: center; gap: 22px; background: var(--bg-soft); padding: 20px 24px; border-radius: 18px; margin-bottom: 20px;">
-                  <div style="font-size: 62px; font-weight: 900; color: var(--amber-inst); line-height: 1;">3</div>
-                  <div>
-                    <div style="font-size: 24px; font-weight: 800; color: var(--green-inst);">Regla de los 3 Clics</div>
-                    <div style="font-size: 18px; color: var(--text-body); font-weight: 600;">1. Entrar al portal &rarr; 2. Filtrar región &rarr; 3. Contactar ingeniero</div>
+                <div style="display: flex; align-items: center; gap: 20px; background: var(--bg-soft); padding: 18px 22px; border-radius: 18px; margin-bottom: 18px; width: 100%; max-width: 100%; box-sizing: border-box;">
+                  <div style="font-size: 58px; font-weight: 900; color: var(--amber-inst); line-height: 1; flex-shrink: 0;">3</div>
+                  <div style="min-width: 0;">
+                    <div style="font-size: 23px; font-weight: 800; color: var(--green-inst);">Regla de los 3 Clics</div>
+                    <div style="font-size: 17.5px; color: var(--text-body); font-weight: 600;">1. Entrar al portal &rarr; 2. Filtrar región &rarr; 3. Contactar ingeniero</div>
                   </div>
                 </div>
                 <ul class="k-list">
@@ -782,11 +818,11 @@
             <div class="k-card k-card-amber">
               <div>
                 <span class="pill pill-amber" style="margin-bottom: 14px;">Viabilidad Legal y Soberanía</span>
-                <h3 style="font-size: 27px; margin-bottom: 18px;">Cumplimiento Normativo</h3>
-                <ul class="k-list">
+                <h3 style="font-size: 25px; margin-bottom: 16px;">Cumplimiento Normativo</h3>
+                <ul class="k-list" style="gap: 12px;">
                   <li>
                     <span>🛡️</span>
-                    <span><strong>Ley Nacional N.° 25.326 (Protección de Datos Personales):</strong> DNI, RENSPA, teléfono y ubicación de la finca están resguardados; solo se comparten entre las partes al formalizar una solicitud.</span>
+                    <span><strong>Ley Nacional N.° 25.326 (Protección de Datos):</strong> DNI, RENSPA, teléfono y ubicación están resguardados; solo se comparten al formalizar una solicitud.</span>
                   </li>
                   <li>
                     <span>🏛️</span>
@@ -948,7 +984,7 @@
             <div style="font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber-inst); margin-bottom: 14px;">
               Recorrido por las 6 Interfaces Principales Implementadas
             </div>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 100%; box-sizing: border-box;">
               <div style="background: var(--bg-soft); padding: 14px 18px; border-radius: 14px; border-left: 4px solid var(--green-inst);">
                 <strong style="font-size: 19px; color: var(--green-inst); display: block;">1. Portada y Mapa «Nosotros»</strong>
                 <span style="font-size: 16.5px; color: var(--text-body);">Indicadores interactivos de las 4 regiones.</span>
@@ -999,7 +1035,7 @@
 
         <div class="slide-body">
           <!-- Esquema Visual de las 5 Entidades Principales -->
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; max-width: 100%; box-sizing: border-box;">
             <div class="k-card k-card-green" style="padding: 22px 24px;">
               <div>
                 <span class="pill pill-green" style="margin-bottom: 8px;">1. Núcleo de Identidad</span>
@@ -1405,7 +1441,7 @@
         <div class="block-tag">Cierre Conceptual y Demo en Vivo</div>
 
         <div class="slide-body">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: 100%; max-width: 100%; box-sizing: border-box; align-items: center;">
             <div>
               <span class="pill pill-dark" style="margin-bottom: 18px;">Despliegue Público en Render + Neon PostgreSQL</span>
               <h2 style="font-size: 60px; font-weight: 900; color: #FFFFFF; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px;">
@@ -1466,10 +1502,10 @@
       let current = 0;
 
       function fitStage() {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
         const scale = Math.min(vw / 1600, vh / 900);
-        stage.style.transform = 'scale(' + scale + ')';
+        stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
       }
 
       function goToSlide(index) {
