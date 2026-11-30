@@ -892,8 +892,8 @@
         <div class="block-tag">Bloque 2: Parte Técnica — Ingeniería del Sistema</div>
 
         <div class="slide-header">
-          <div class="slide-eyebrow">Arquitectura Backend en Python + Django</div>
-          <h2 class="slide-title">Permisos por Rol, Ciclo de Matrícula y Seguridad</h2>
+          <div class="slide-eyebrow">LÓGICA DE ACCESO Y SEGURIDAD EN BACKEND</div>
+          <h2 class="slide-title">Permisos por Rol y Seguridad en Backend</h2>
         </div>
 
         <div class="slide-body" style="gap: 24px;">
@@ -901,13 +901,13 @@
           <div class="k-card" style="background: var(--bg-soft); padding: 20px 28px;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 18px;">
               <div>
-                <span class="pill pill-green" style="margin-bottom: 4px;">CustomUser + AgroJujuyAuthBackend</span>
-                <div style="font-size: 20px; font-weight: 800; color: var(--green-inst);">Login Profesional directo con Matrícula CIAPAJ (MP-XXXX/J)</div>
+                <span class="pill pill-green" style="margin-bottom: 4px;">PERMISOS MÍNIMOS POR ROL</span>
+                <div style="font-size: 20px; font-weight: 800; color: var(--green-inst);">Visitante &bull; Productor &bull; Profesional &bull; Administrador (sesión aislada)</div>
               </div>
               <div style="display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800;">
                 <span style="background: #FEF3C7; color: #92400E; padding: 10px 18px; border-radius: 12px; border: 1.5px solid #F59E0B;">⏳ Pendiente (Bloqueado)</span>
                 <span>&rarr;</span>
-                <span style="background: #DCFCE7; color: #14532D; padding: 10px 18px; border-radius: 12px; border: 1.5px solid #10B981;">✅ Habilitado (Visible y Opera)</span>
+                <span style="background: #DCFCE7; color: #14532D; padding: 10px 18px; border-radius: 12px; border: 1.5px solid #10B981;">✅ Habilitado (Opera)</span>
                 <span>&rarr;</span>
                 <span style="background: #FEE2E2; color: #991B1B; padding: 10px 18px; border-radius: 12px; border: 1.5px solid #EF4444;">⛔ Suspendido (Retirado)</span>
               </div>
@@ -917,22 +917,22 @@
           <div class="grid-3">
             <div class="k-card k-card-green">
               <div>
-                <h3>Bloqueo Transaccional</h3>
-                <p>Uso de <code>select_for_update()</code> en base de datos para garantizar asignación exclusiva de solicitudes abiertas sin colisiones.</p>
+                <h3>Validación en Servidor</h3>
+                <p>Cada petición se valida en el servidor en 3 pasos: 1) Verifica identidad, 2) Comprueba permisos del rol y 3) Valida pertenencia del recurso.</p>
               </div>
             </div>
 
             <div class="k-card k-card-emerald">
               <div>
-                <h3>Sesiones Aisladas y Anti-Fuerza Bruta</h3>
-                <p>Cookies separadas entre <code>/admin/</code> y la web pública + bloqueo automático por <strong>15 minutos tras 3 intentos fallidos</strong>.</p>
+                <h3>Tráfico Cifrado y Sesiones</h3>
+                <p>Toda comunicación viaja cifrada bajo HTTPS / TLS, con expiración de sesión configurable de 15 minutos por inactividad para entornos rurales.</p>
               </div>
             </div>
 
             <div class="k-card k-card-amber">
               <div>
-                <h3>Defensa OWASP y Sesiones</h3>
-                <p>Validación en servidor (anti-IDOR), cabeceras CSP/nosniff y expiración de inactividad (15 min) configurable para redes 3G rurales.</p>
+                <h3>Privacidad por Diseño</h3>
+                <p>Los datos sensibles del productor (ubicación de finca y teléfono) permanecen ocultos y solo se liberan entre las partes al formalizar la solicitud.</p>
               </div>
             </div>
           </div>
