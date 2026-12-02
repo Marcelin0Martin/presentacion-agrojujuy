@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --bg-light: #FBFBF9;
@@ -423,6 +424,303 @@
 
     .deck-stage.on-dark .slide-counter {
       color: #A8A29E;
+    }
+
+    /* Indicador discreto de control remoto conectado */
+    .ctrl-btn.remote-connected {
+      border-color: #059669;
+      color: #059669;
+      background: #ECFDF5;
+    }
+
+    .deck-stage.on-dark .ctrl-btn.remote-connected {
+      border-color: #34D399;
+      color: #6EE7B7;
+      background: rgba(5, 150, 105, 0.25);
+    }
+
+    /* Modal de vinculación Control Remoto (Modo PC) */
+    .remote-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 21, 15, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .remote-modal-backdrop.open {
+      display: flex;
+    }
+
+    .remote-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid var(--border-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      user-select: text;
+    }
+
+    .remote-modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-inst);
+    }
+
+    .remote-modal-sub {
+      font-size: 13.5px;
+      color: var(--text-subtle-light);
+      line-height: 1.4;
+    }
+
+    .remote-qr-box {
+      width: 244px;
+      height: 244px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remote-qr-box img {
+      width: 220px;
+      height: 220px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .remote-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .remote-status-badge.connected {
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .remote-status-badge.error {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .remote-modal-actions {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .remote-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .remote-btn:active {
+      transform: scale(0.98);
+    }
+
+    .remote-btn-primary {
+      background: var(--green-inst);
+      color: #FFFFFF;
+    }
+
+    .remote-btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .remote-btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    .remote-btn-secondary:hover {
+      background: #E5ECE3;
+    }
+
+    /* Interfaz Control Remoto en Celular (?remote=<ID>) */
+    body.is-remote {
+      background-color: var(--bg-dark);
+      overflow: hidden;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+
+    body.is-remote .viewport,
+    body.is-remote .remote-modal-backdrop {
+      display: none !important;
+    }
+
+    .remote-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #163E2D 0%, var(--bg-dark) 68%);
+      color: #FFFFFF;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)) 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 18px;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body.is-remote .remote-screen {
+      display: flex;
+    }
+
+    .remote-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .remote-brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A7F3D0;
+      opacity: 0.9;
+    }
+
+    .remote-conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FDE68A;
+    }
+
+    .remote-conn-pill.connected {
+      background: rgba(5, 150, 105, 0.28);
+      border-color: rgba(110, 231, 183, 0.45);
+      color: #A7F3D0;
+    }
+
+    .remote-conn-pill.disconnected {
+      background: rgba(220, 38, 38, 0.25);
+      border-color: rgba(252, 165, 165, 0.45);
+      color: #FECACA;
+    }
+
+    .remote-counter-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .remote-counter-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A8A29E;
+      margin-bottom: 4px;
+    }
+
+    .remote-counter-value {
+      font-size: clamp(52px, 14vw, 76px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .remote-controls-pad {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .remote-touch-btn {
+      width: 100%;
+      border: none;
+      border-radius: 26px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, filter 0.12s ease, opacity 0.15s ease;
+    }
+
+    .remote-touch-btn:active {
+      transform: scale(0.97);
+      filter: brightness(0.94);
+    }
+
+    .remote-touch-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .remote-touch-next {
+      flex: 2.2;
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-size: clamp(28px, 7.5vw, 38px);
+      box-shadow: 0 16px 36px rgba(5, 150, 105, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .remote-touch-prev {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--bg-dark);
+      font-size: clamp(21px, 5.5vw, 26px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
@@ -1484,28 +1782,304 @@
         <button type="button" class="ctrl-btn" id="btn-prev" title="Diapositiva anterior (←)" aria-label="Diapositiva anterior">&larr;</button>
         <span class="slide-counter" id="slide-counter">1 / 17</span>
         <button type="button" class="ctrl-btn" id="btn-next" title="Siguiente diapositiva (→ o Espacio)" aria-label="Siguiente diapositiva">&rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-remote" title="Control remoto desde celular (Tecla R)" aria-label="Control remoto desde celular">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </button>
         <button type="button" class="ctrl-btn" id="btn-fs" title="Pantalla completa (Tecla F)" aria-label="Alternar pantalla completa">&#x26F6;</button>
       </div>
 
     </div>
   </div>
 
+  <!-- Modal Control Remoto (Modo PC) -->
+  <div class="remote-modal-backdrop" id="remote-modal" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="remote-modal">
+      <div class="remote-modal-title" id="remote-modal-title">Control Remoto desde el Celular</div>
+      <div class="remote-modal-sub">Escaneá este QR con tu teléfono para avanzar y retroceder diapositivas en vivo.</div>
+      <div class="remote-qr-box">
+        <img id="remote-qr-img" alt="Código QR para conectar control remoto" />
+      </div>
+      <div class="remote-status-badge" id="remote-pc-status">Esperando conexión...</div>
+      <div class="remote-modal-actions">
+        <button type="button" class="remote-btn remote-btn-primary" id="btn-copy-remote">Copiar enlace</button>
+        <button type="button" class="remote-btn remote-btn-secondary" id="btn-close-remote">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interfaz Control Remoto (Modo Celular: ?remote=<ID>) -->
+  <main class="remote-screen" id="remote-screen" aria-label="Control remoto de presentación">
+    <div class="remote-top">
+      <div class="remote-brand">AgroJujuy &bull; Control Remoto</div>
+      <div class="remote-conn-pill" id="remote-mobile-status">Conectando...</div>
+    </div>
+
+    <div class="remote-counter-wrap">
+      <div class="remote-counter-label">Diapositiva actual</div>
+      <div class="remote-counter-value" id="remote-slide-counter">1 / 17</div>
+    </div>
+
+    <div class="remote-controls-pad">
+      <button type="button" class="remote-touch-btn remote-touch-next" id="remote-btn-next" disabled>
+        Siguiente &#x27A1;
+      </button>
+      <button type="button" class="remote-touch-btn remote-touch-prev" id="remote-btn-prev" disabled>
+        &#x2B05; Anterior
+      </button>
+    </div>
+  </main>
+
   <script>
     (function () {
-      const stage = document.getElementById('deck-stage');
       const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const params = new URLSearchParams(window.location.search);
+      const remoteTargetId = params.get('remote');
+
+      /* ==================================================================
+         MODO CONTROL REMOTO EN CELULAR (?remote=<ID>)
+         ================================================================== */
+      if (remoteTargetId) {
+        document.body.classList.add('is-remote');
+        const vpMeta = document.querySelector('meta[name="viewport"]');
+        if (vpMeta) {
+          vpMeta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+        }
+
+        const mobileStatus = document.getElementById('remote-mobile-status');
+        const mobileCounter = document.getElementById('remote-slide-counter');
+        const remoteBtnNext = document.getElementById('remote-btn-next');
+        const remoteBtnPrev = document.getElementById('remote-btn-prev');
+        let activeConn = null;
+
+        mobileCounter.textContent = '1 / ' + total;
+
+        function setMobileStatus(text, stateClass, enabled) {
+          mobileStatus.textContent = text;
+          mobileStatus.className = 'remote-conn-pill' + (stateClass ? ' ' + stateClass : '');
+          remoteBtnNext.disabled = !enabled;
+          remoteBtnPrev.disabled = !enabled;
+        }
+
+        function sendRemoteAction(action) {
+          if (navigator.vibrate) {
+            navigator.vibrate(30);
+          }
+          if (activeConn && activeConn.open) {
+            activeConn.send({ action: action });
+          }
+        }
+
+        remoteBtnNext.addEventListener('click', function () { sendRemoteAction('next'); });
+        remoteBtnPrev.addEventListener('click', function () { sendRemoteAction('prev'); });
+
+        if (typeof Peer === 'undefined') {
+          setMobileStatus('Desconectado', 'disconnected', false);
+          return;
+        }
+
+        const clientPeer = new Peer();
+
+        clientPeer.on('open', function () {
+          setMobileStatus('Conectando...', '', false);
+          const conn = clientPeer.connect(remoteTargetId, { reliable: true });
+          activeConn = conn;
+
+          conn.on('open', function () {
+            setMobileStatus('Conectado ✅', 'connected', true);
+          });
+
+          conn.on('data', function (data) {
+            if (data && typeof data.current === 'number' && typeof data.total === 'number') {
+              mobileCounter.textContent = data.current + ' / ' + data.total;
+            }
+          });
+
+          conn.on('close', function () {
+            setMobileStatus('Desconectado', 'disconnected', false);
+          });
+
+          conn.on('error', function () {
+            setMobileStatus('Desconectado', 'disconnected', false);
+          });
+        });
+
+        clientPeer.on('disconnected', function () {
+          setMobileStatus('Desconectado', 'disconnected', false);
+        });
+
+        clientPeer.on('error', function () {
+          setMobileStatus('Desconectado', 'disconnected', false);
+        });
+
+        return;
+      }
+
+      /* ==================================================================
+         MODO PRESENTACIÓN EN PC (SIN ?remote=)
+         ================================================================== */
+      const stage = document.getElementById('deck-stage');
       const counter = document.getElementById('slide-counter');
       const btnPrev = document.getElementById('btn-prev');
       const btnNext = document.getElementById('btn-next');
+      const btnRemote = document.getElementById('btn-remote');
       const btnFs = document.getElementById('btn-fs');
-      const total = slides.length;
+
+      const remoteModal = document.getElementById('remote-modal');
+      const remoteQrImg = document.getElementById('remote-qr-img');
+      const remotePcStatus = document.getElementById('remote-pc-status');
+      const btnCopyRemote = document.getElementById('btn-copy-remote');
+      const btnCloseRemote = document.getElementById('btn-close-remote');
+
       let current = 0;
+      let hostPeer = null;
+      let hostUrl = '';
+      const remoteConns = new Set();
 
       function fitStage() {
         const vw = document.documentElement.clientWidth || window.innerWidth;
         const vh = document.documentElement.clientHeight || window.innerHeight;
         const scale = Math.min(vw / 1600, vh / 900);
         stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+      }
+
+      function broadcastSlideState() {
+        const payload = { current: current + 1, total: total };
+        remoteConns.forEach(function (conn) {
+          if (conn && conn.open) {
+            conn.send(payload);
+          }
+        });
+      }
+
+      function updatePcRemoteStatus() {
+        let hasOpen = false;
+        remoteConns.forEach(function (conn) {
+          if (conn && conn.open) hasOpen = true;
+        });
+
+        if (hasOpen) {
+          remotePcStatus.textContent = 'Celular conectado ✅';
+          remotePcStatus.className = 'remote-status-badge connected';
+          btnRemote.classList.add('remote-connected');
+        } else {
+          remotePcStatus.textContent = 'Esperando conexión...';
+          remotePcStatus.className = 'remote-status-badge';
+          btnRemote.classList.remove('remote-connected');
+        }
+      }
+
+      function generateShortId() {
+        return 'aj-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function initHostPeer() {
+        if (hostPeer) return;
+        if (typeof Peer === 'undefined') {
+          remotePcStatus.textContent = 'No se pudo cargar PeerJS';
+          remotePcStatus.className = 'remote-status-badge error';
+          return;
+        }
+
+        const peerId = generateShortId();
+        hostUrl = window.location.origin + window.location.pathname + '?remote=' + peerId;
+        remoteQrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(hostUrl);
+        updatePcRemoteStatus();
+
+        hostPeer = new Peer(peerId);
+
+        hostPeer.on('open', function (id) {
+          hostUrl = window.location.origin + window.location.pathname + '?remote=' + id;
+          remoteQrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(hostUrl);
+        });
+
+        hostPeer.on('connection', function (conn) {
+          remoteConns.add(conn);
+
+          conn.on('open', function () {
+            updatePcRemoteStatus();
+            conn.send({ current: current + 1, total: total });
+          });
+
+          conn.on('data', function (data) {
+            if (!data || !data.action) return;
+            if (data.action === 'next') {
+              goToSlide(current + 1);
+              conn.send({ current: current + 1, total: total });
+            } else if (data.action === 'prev') {
+              goToSlide(current - 1);
+              conn.send({ current: current + 1, total: total });
+            }
+          });
+
+          conn.on('close', function () {
+            remoteConns.delete(conn);
+            updatePcRemoteStatus();
+          });
+
+          conn.on('error', function () {
+            remoteConns.delete(conn);
+            updatePcRemoteStatus();
+          });
+        });
+
+        hostPeer.on('error', function (err) {
+          if (err && err.type === 'unavailable-id') {
+            hostPeer.destroy();
+            hostPeer = null;
+            initHostPeer();
+          }
+        });
+      }
+
+      function openRemoteModal() {
+        initHostPeer();
+        remoteModal.classList.add('open');
+      }
+
+      function closeRemoteModal() {
+        remoteModal.classList.remove('open');
+      }
+
+      function toggleRemoteModal() {
+        if (remoteModal.classList.contains('open')) {
+          closeRemoteModal();
+        } else {
+          openRemoteModal();
+        }
+      }
+
+      function copyRemoteLink() {
+        if (!hostUrl) return;
+        const onCopied = function () {
+          btnCopyRemote.textContent = 'Enlace copiado ✅';
+          setTimeout(function () {
+            btnCopyRemote.textContent = 'Copiar enlace';
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hostUrl).then(onCopied).catch(function () {
+            const tmp = document.createElement('textarea');
+            tmp.value = hostUrl;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            onCopied();
+          });
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = hostUrl;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+          onCopied();
+        }
       }
 
       function goToSlide(index) {
@@ -1521,6 +2095,7 @@
           stage.classList.remove('on-dark');
         }
         window.location.hash = 'slide-' + (current + 1);
+        broadcastSlideState();
       }
 
       function toggleFullscreen() {
@@ -1533,9 +2108,25 @@
 
       btnPrev.addEventListener('click', function () { goToSlide(current - 1); });
       btnNext.addEventListener('click', function () { goToSlide(current + 1); });
+      btnRemote.addEventListener('click', toggleRemoteModal);
       btnFs.addEventListener('click', toggleFullscreen);
+      btnCopyRemote.addEventListener('click', copyRemoteLink);
+      btnCloseRemote.addEventListener('click', closeRemoteModal);
+      remoteModal.addEventListener('click', function (e) {
+        if (e.target === remoteModal) closeRemoteModal();
+      });
 
       window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && remoteModal.classList.contains('open')) {
+          e.preventDefault();
+          closeRemoteModal();
+          return;
+        }
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          toggleRemoteModal();
+          return;
+        }
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
           e.preventDefault();
           goToSlide(current + 1);
